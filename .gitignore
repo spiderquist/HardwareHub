@@ -5,3 +5,5 @@ dist/
 .vscode/
 .vs/
 .env
+/backend/data/users.json
+/backend/data/users.json.tmp

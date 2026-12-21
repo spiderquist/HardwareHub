@@ -1,5 +1,6 @@
 #include "crow.h"
 #include "catalog.h"
+#include "auth.h"
 
 #include <iostream>
 
@@ -24,6 +25,7 @@ int main() {
 
     try {
         products = loadProducts("backend/data/products.json");
+        setupAuthRoutes(app);
     } catch (const std::exception& error) {
         std::cerr << error.what() << std::endl;
         return 1;

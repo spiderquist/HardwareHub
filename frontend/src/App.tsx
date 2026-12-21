@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import AuthPanel from './AuthPanel'
 import './App.css'
 
 interface Product {
@@ -48,7 +49,11 @@ function ProductCard({ product }: { product: Product }) {
                     {formatPrice(product.price)}
                 </strong>
 
-                <span className={product.stock > 0 ? 'stock available' : 'stock unavailable'}>
+                <span className={
+                    product.stock > 0
+                        ? 'stock available'
+                        : 'stock unavailable'
+                }>
                     {product.stock > 0
                         ? `В наличии: ${product.stock} шт.`
                         : 'Нет в наличии'}
@@ -171,9 +176,7 @@ function App() {
                         <a href="#catalog">Каталог</a>
                     </nav>
 
-                    <span className="header-description">
-                        Компьютерные комплектующие
-                    </span>
+                    <AuthPanel />
                 </div>
             </header>
 

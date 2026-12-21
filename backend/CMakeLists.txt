@@ -37,6 +37,7 @@ find_package(Threads REQUIRED)
 add_executable(hardwarehub
     main.cpp
     catalog.cpp
+    auth.cpp
 )
 
 target_include_directories(hardwarehub PRIVATE
@@ -53,7 +54,9 @@ target_link_libraries(hardwarehub PRIVATE
 
 if(WIN32)
     target_compile_definitions(hardwarehub PRIVATE _WIN32_WINNT=0x0A00 NOMINMAX)
-    target_link_libraries(hardwarehub PRIVATE ws2_32 mswsock)
+    target_link_libraries(hardwarehub PRIVATE ws2_32 mswsock bcrypt)
+else()
+    message(FATAL_ERROR "Authentication currently requires Windows")
 endif()
 
 if(MSVC)
