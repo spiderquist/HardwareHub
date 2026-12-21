@@ -40,6 +40,7 @@ add_executable(hardwarehub
     auth.cpp
     orders.cpp
     admin.cpp
+    order_logic.cpp
 )
 
 target_include_directories(hardwarehub PRIVATE
@@ -64,3 +65,91 @@ endif()
 if(MSVC)
     target_compile_options(hardwarehub PRIVATE /utf-8)
 endif()
+enable_testing()
+
+add_executable(catalog_tests
+    tests/catalog_tests.cpp
+    catalog.cpp
+)
+
+target_include_directories(catalog_tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_link_libraries(catalog_tests PRIVATE
+    nlohmann_json::nlohmann_json
+)
+
+if(MSVC)
+    target_compile_options(catalog_tests PRIVATE /utf-8)
+endif()
+
+add_test(NAME CatalogLoadValid
+    COMMAND catalog_tests load_valid)
+
+add_test(NAME CatalogLoadEmpty
+    COMMAND catalog_tests load_empty)
+
+add_test(NAME CatalogLoadMissing
+    COMMAND catalog_tests load_missing)
+
+add_test(NAME CatalogInvalidType
+    COMMAND catalog_tests load_invalid_type)
+
+add_test(NAME CatalogInvalidJson
+    COMMAND catalog_tests load_invalid_json)
+
+add_test(NAME CatalogFindExisting
+    COMMAND catalog_tests find_existing)
+
+add_test(NAME CatalogFindMissing
+    COMMAND catalog_tests find_missing)
+
+add_test(NAME CatalogFindEmpty
+    COMMAND catalog_tests find_empty)
+    add_executable(order_tests
+    tests/order_tests.cpp
+    order_logic.cpp
+)
+
+target_include_directories(order_tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_link_libraries(order_tests PRIVATE
+    nlohmann_json::nlohmann_json
+)
+
+if(MSVC)
+    target_compile_options(order_tests PRIVATE /utf-8)
+endif()
+
+add_test(NAME OrderValid
+    COMMAND order_tests valid)
+
+add_test(NAME OrderEmpty
+    COMMAND order_tests empty)
+
+add_test(NAME OrderInvalidItem
+    COMMAND order_tests invalid_item)
+
+add_test(NAME OrderInvalidQuantity
+    COMMAND order_tests invalid_quantity)
+
+add_test(NAME OrderDuplicate
+    COMMAND order_tests duplicate)
+
+add_test(NAME OrderMissingProduct
+    COMMAND order_tests missing_product)
+
+add_test(NAME OrderInsufficientStock
+    COMMAND order_tests insufficient_stock)
+
+add_test(NAME OrderInvalidPrice
+    COMMAND order_tests invalid_price)
+
+add_test(NAME OrderServerPrice
+    COMMAND order_tests server_price)
+
+add_test(NAME OrderFailedStock
+    COMMAND order_tests failed_order_stock)
