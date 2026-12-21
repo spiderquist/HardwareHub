@@ -1,0 +1,256 @@
+.admin-header-button {
+    background: #b6531e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.admin-header-button:hover {
+    background: #924217;
+}
+
+.admin-dialog {
+    width: min(1100px, 94vw);
+    max-height: 90vh;
+    padding: 28px;
+    border: 1px solid #e3e1dd;
+    border-radius: 12px;
+    background: #f5f4f2;
+    color: #27292d;
+    overflow-y: auto;
+}
+
+.admin-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.admin-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.admin-heading h2 {
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+.admin-heading p {
+    color: #717171;
+    margin: 0;
+    font-size: 14px;
+}
+
+.admin-close {
+    background: none;
+    border: none;
+    color: #717171;
+    font-size: 28px;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 6px;
+    background: #eae8e5;
+    padding: 5px;
+    border-radius: 7px;
+    margin-bottom: 24px;
+}
+
+.admin-tabs button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #717171;
+}
+
+.admin-tabs button.active {
+    background: white;
+    color: #b6531e;
+    font-weight: 600;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.admin-form,
+.admin-products,
+.admin-orders {
+    background: white;
+    border: 1px solid #e3e1dd;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.admin-form h3,
+.admin-products h3,
+.admin-orders h3 {
+    margin: 0 0 20px;
+    font-size: 18px;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.admin-form input,
+.admin-form textarea {
+    border: 1px solid #dcd9d4;
+    border-radius: 5px;
+    padding: 10px;
+    background: white;
+    color: #27292d;
+    font: inherit;
+    font-weight: 400;
+    width: 100%;
+}
+
+.admin-form textarea {
+    resize: vertical;
+}
+
+.admin-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.admin-product {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e9e7e3;
+}
+
+.admin-product:last-child {
+    border-bottom: none;
+}
+
+.admin-product small,
+.admin-order small {
+    color: #717171;
+    font-size: 12px;
+}
+
+.admin-product span {
+    font-size: 14px;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-secondary,
+.admin-danger {
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 5px;
+    background: white;
+    border: 1px solid #dcd9d4;
+    color: #27292d;
+}
+
+.admin-danger {
+    color: #b44343;
+    border-color: #e4bcbc;
+}
+
+.admin-danger:hover {
+    background: #fff0f0;
+}
+
+.admin-order {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #e3e1dd;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+}
+
+.admin-order-heading,
+.admin-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-order-item {
+    font-size: 14px;
+}
+
+.admin-order-total {
+    border-top: 1px solid #e3e1dd;
+    padding-top: 12px;
+    text-align: right;
+    font-size: 18px;
+}
+
+.admin-error,
+.admin-success {
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.admin-error {
+    background: #ffe5e5;
+    color: #a83737;
+}
+
+.admin-success {
+    background: #e5f4e7;
+    color: #278047;
+}
+
+.admin-dialog button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 750px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dialog {
+        padding: 18px;
+    }
+
+    .admin-order-heading,
+    .admin-order-item {
+        flex-wrap: wrap;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}

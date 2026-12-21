@@ -2,6 +2,7 @@
 #include "catalog.h"
 #include "auth.h"
 #include "orders.h"
+#include "admin.h"
 
 #include <iostream>
 #include <mutex>
@@ -30,6 +31,7 @@ int main() {
 
         setupAuthRoutes(app);
         setupOrderRoutes(app, products);
+        setupAdminRoutes(app, products);
 
     } catch (const std::exception& error) {
         std::cerr << error.what() << std::endl;
