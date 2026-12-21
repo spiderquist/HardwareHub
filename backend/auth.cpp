@@ -555,4 +555,16 @@ void setupAuthRoutes(crow::SimpleApp& app) {
 
         return respond(200, {{"user", user}});
     });
+} nlohmann::json getAuthenticatedUser(
+    const crow::request& request
+) {
+    std::lock_guard<std::mutex> lock(authMutex);
+
+    return currentUser(request);
+}
+
+bool authOriginAllowed(
+    const crow::request& request
+) {
+    return allowedOrigin(request);
 }

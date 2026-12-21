@@ -1,17 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import AuthPanel from './AuthPanel'
+import CartPanel from './CartPanel'
+import type { Cart, Product } from './CartPanel'
 import './App.css'
-
-interface Product {
-    id: number
-    name: string
-    brand: string
-    category: string
-    price: number
-    stock: number
-    description: string
-    specs: string[]
-}
 
 const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', {
@@ -21,7 +12,48 @@ const formatPrice = (price: number) => {
     }).format(price)
 }
 
-function ProductCard({ product }: { product: Product }) {
+function loadCart(): Cart {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem('hardwarehub-cart') || '{}'
+        )
+
+        const result: Cart = {}
+
+        if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+            for (const [id, quantity] of Object.entries(saved)) {
+                const productId = Number(id)
+
+                if (
+                    Number.isSafeInteger(productId) &&
+                    productId > 0 &&
+                    typeof quantity === 'number' &&
+                    Number.isInteger(quantity) &&
+                    quantity > 0 &&
+                    quantity <= 1000
+                ) {
+                    result[productId] = quantity
+                }
+            }
+        }
+
+        return result
+    } catch {
+        return {}
+    }
+}
+
+interface ProductCardProps {
+    product: Product
+    quantity: number
+    onAdd: () => void
+}
+
+function ProductCard({
+    product,
+    quantity,
+    onAdd
+}: ProductCardProps) {
     return (
         <article className="product-card">
             <div className="product-category">
@@ -58,6 +90,23 @@ function ProductCard({ product }: { product: Product }) {
                         ? `В наличии: ${product.stock} шт.`
                         : 'Нет в наличии'}
                 </span>
+
+                <button
+                    className="add-cart-button"
+                    disabled={
+                        product.stock === 0 ||
+                        quantity >= product.stock
+                    }
+                    onClick={onAdd}
+                >
+                    {product.stock === 0
+                        ? 'Нет в наличии'
+                        : quantity >= product.stock
+                            ? `В корзине: ${quantity} шт.`
+                            : quantity > 0
+                                ? `В корзине: ${quantity} шт. +`
+                                : 'В корзину'}
+                </button>
             </div>
         </article>
     )
@@ -65,6 +114,7 @@ function ProductCard({ product }: { product: Product }) {
 
 function App() {
     const [products, setProducts] = useState<Product[]>([])
+    const [cart, setCart] = useState<Cart>(loadCart)
     const [search, setSearch] = useState('')
     const [category, setCategory] = useState('')
     const [brand, setBrand] = useState('')
@@ -73,6 +123,17 @@ function App() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [attempt, setAttempt] = useState(0)
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(
+                'hardwarehub-cart',
+                JSON.stringify(cart)
+            )
+        } catch {
+            return
+        }
+    }, [cart])
 
     useEffect(() => {
         const controller = new AbortController()
@@ -150,6 +211,30 @@ function App() {
         return result
     }, [products, search, category, brand, sort, inStock])
 
+    function changeCart(id: number, quantity: number) {
+        setCart(previous => {
+            const updated = { ...previous }
+
+            if (quantity <= 0) {
+                delete updated[id]
+                return updated
+            }
+
+            const product = products.find(item => item.id === id)
+
+            if (
+                quantity > (previous[id] || 0) &&
+                (!product || quantity > product.stock || quantity > 1000)
+            ) {
+                return previous
+            }
+
+            updated[id] = quantity
+
+            return updated
+        })
+    }
+
     function resetFilters() {
         setSearch('')
         setCategory('')
@@ -164,6 +249,11 @@ function App() {
         setAttempt(previous => previous + 1)
     }
 
+    function orderCreated() {
+        setCart({})
+        retry()
+    }
+
     return (
         <>
             <header className="header">
@@ -175,6 +265,13 @@ function App() {
                     <nav>
                         <a href="#catalog">Каталог</a>
                     </nav>
+
+                    <CartPanel
+                        products={products}
+                        cart={cart}
+                        onChange={changeCart}
+                        onOrderCreated={orderCreated}
+                    />
 
                     <AuthPanel />
                 </div>
@@ -273,10 +370,21 @@ function App() {
                                 value={sort}
                                 onChange={event => setSort(event.target.value)}
                             >
-                                <option value="default">По умолчанию</option>
-                                <option value="price-asc">Сначала дешевле</option>
-                                <option value="price-desc">Сначала дороже</option>
-                                <option value="name">По названию</option>
+                                <option value="default">
+                                    По умолчанию
+                                </option>
+
+                                <option value="price-asc">
+                                    Сначала дешевле
+                                </option>
+
+                                <option value="price-desc">
+                                    Сначала дороже
+                                </option>
+
+                                <option value="name">
+                                    По названию
+                                </option>
                             </select>
                         </div>
 
@@ -307,6 +415,11 @@ function App() {
                                             <ProductCard
                                                 key={product.id}
                                                 product={product}
+                                                quantity={cart[product.id] || 0}
+                                                onAdd={() => changeCart(
+                                                    product.id,
+                                                    (cart[product.id] || 0) + 1
+                                                )}
                                             />
                                         ))}
                                     </div>

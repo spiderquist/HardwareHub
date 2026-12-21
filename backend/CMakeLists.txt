@@ -38,6 +38,7 @@ add_executable(hardwarehub
     main.cpp
     catalog.cpp
     auth.cpp
+    orders.cpp
 )
 
 target_include_directories(hardwarehub PRIVATE
