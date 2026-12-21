@@ -22,7 +22,7 @@ const std::filesystem::path ordersPath =
     "backend/data/orders.json";
 
 json orders = json::array();
-
+std::int64_t nextProductId = 1;
 crow::response respond(
     int status,
     const json& data
@@ -80,8 +80,13 @@ void loadStore(json& products) {
         throw std::runtime_error("Invalid orders.json");
     }
 
-    orders = data["orders"];
-    products = data["products"];
+   orders = data["orders"];
+   products = data["products"];
+
+nextProductId = data.value(
+    "nextProductId",
+    std::int64_t{1}
+);
 }
 
 void saveStore(
@@ -92,9 +97,10 @@ void saveStore(
     temporaryPath += ".tmp";
 
     json data = {
-        {"orders", updatedOrders},
-        {"products", updatedProducts}
-    };
+    {"orders", updatedOrders},
+    {"products", updatedProducts},
+    {"nextProductId", nextProductId}
+};
 
     std::ofstream file(temporaryPath);
 
@@ -314,4 +320,35 @@ void setupOrderRoutes(
             });
         }
     });
+}
+std::int64_t allocateProductId(const nlohmann::json& products) {
+    for (const auto& product : products) {
+        auto id = product.at("id").get<std::int64_t>();
+
+        if (id >= nextProductId) {
+            nextProductId = id + 1;
+        }
+    }
+
+    for (const auto& order : orders) {
+        for (const auto& item : order.at("items")) {
+            auto id = item.at("productId").get<std::int64_t>();
+
+            if (id >= nextProductId) {
+                nextProductId = id + 1;
+            }
+        }
+    }
+
+    return nextProductId++;
+}
+nlohmann::json& getOrdersStorage() {
+    return orders;
+}
+
+void persistAdminStore(
+    const nlohmann::json& updatedOrders,
+    const nlohmann::json& updatedProducts
+) {
+    saveStore(updatedOrders, updatedProducts);
 }

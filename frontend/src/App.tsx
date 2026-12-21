@@ -273,7 +273,7 @@ function App() {
                         onOrderCreated={orderCreated}
                     />
 
-                    <AuthPanel />
+                    <AuthPanel onProductsChanged={retry} />
                 </div>
             </header>
 

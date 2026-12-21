@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import './AuthPanel.css'
+import AdminPanel from './AdminPanel'
 
 interface User {
     id: string
@@ -18,7 +19,11 @@ const errors: Record<string, string> = {
     'Cannot log in': 'Не удалось войти в аккаунт.'
 }
 
-export default function AuthPanel() {
+export default function AuthPanel({
+    onProductsChanged
+}: {
+    onProductsChanged: () => void
+}) {
     const [user, setUser] = useState<User | null>(null)
     const [checking, setChecking] = useState(true)
     const [mode, setMode] = useState<'login' | 'register'>('login')
@@ -158,7 +163,9 @@ export default function AuthPanel() {
                                 : 'Покупатель'}
                         </span>
                     </div>
-
+{user.role === 'admin' && (
+    <AdminPanel onProductsChanged={onProductsChanged} />
+)}
                     <button
                         className="logout-button"
                         onClick={logout}
