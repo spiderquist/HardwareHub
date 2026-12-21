@@ -7,3 +7,5 @@ dist/
 .env
 /backend/data/users.json
 /backend/data/users.json.tmp
+/backend/data/orders.json
+/backend/data/orders.json.tmp
