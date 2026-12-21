@@ -23,11 +23,21 @@ FetchContent_Declare(
     SOURCE_SUBDIR unused
 )
 
-FetchContent_MakeAvailable(asio crow)
+FetchContent_Declare(
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.11.3
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(asio crow nlohmann_json)
 
 find_package(Threads REQUIRED)
 
-add_executable(hardwarehub main.cpp)
+add_executable(hardwarehub
+    main.cpp
+    catalog.cpp
+)
 
 target_include_directories(hardwarehub PRIVATE
     ${asio_SOURCE_DIR}/asio/include
@@ -36,7 +46,10 @@ target_include_directories(hardwarehub PRIVATE
 
 target_compile_definitions(hardwarehub PRIVATE ASIO_STANDALONE)
 
-target_link_libraries(hardwarehub PRIVATE Threads::Threads)
+target_link_libraries(hardwarehub PRIVATE
+    Threads::Threads
+    nlohmann_json::nlohmann_json
+)
 
 if(WIN32)
     target_compile_definitions(hardwarehub PRIVATE _WIN32_WINNT=0x0A00 NOMINMAX)

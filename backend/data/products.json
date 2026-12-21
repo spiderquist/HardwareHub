@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "name": "AMD Ryzen 5 7600",
+        "brand": "AMD",
+        "category": "Процессоры",
+        "price": 18990,
+        "stock": 12,
+        "description": "Шестиядерный процессор для игровых компьютеров.",
+        "specs": ["6 ядер", "12 потоков", "AM5"]
+    },
+    {
+        "id": 2,
+        "name": "Intel Core i5-14600KF",
+        "brand": "Intel",
+        "category": "Процессоры",
+        "price": 25990,
+        "stock": 8,
+        "description": "Процессор для игр и рабочих приложений.",
+        "specs": ["14 ядер", "20 потоков", "LGA1700"]
+    },
+    {
+        "id": 3,
+        "name": "GeForce RTX 4060",
+        "brand": "NVIDIA",
+        "category": "Видеокарты",
+        "price": 34990,
+        "stock": 7,
+        "description": "Видеокарта для комфортной игры в Full HD.",
+        "specs": ["8 ГБ", "GDDR6", "DLSS 3"]
+    },
+    {
+        "id": 4,
+        "name": "Radeon RX 7700 XT",
+        "brand": "AMD",
+        "category": "Видеокарты",
+        "price": 49990,
+        "stock": 5,
+        "description": "Производительная видеокарта для современных игр.",
+        "specs": ["12 ГБ", "GDDR6", "192 бит"]
+    },
+    {
+        "id": 5,
+        "name": "MSI B650 GAMING PLUS WIFI",
+        "brand": "MSI",
+        "category": "Материнские платы",
+        "price": 19990,
+        "stock": 9,
+        "description": "Материнская плата для процессоров AMD Ryzen.",
+        "specs": ["AM5", "DDR5", "ATX"]
+    },
+    {
+        "id": 6,
+        "name": "Gigabyte B760 DS3H DDR4",
+        "brand": "Gigabyte",
+        "category": "Материнские платы",
+        "price": 12990,
+        "stock": 6,
+        "description": "Материнская плата для сборки на платформе Intel.",
+        "specs": ["LGA1700", "DDR4", "ATX"]
+    },
+    {
+        "id": 7,
+        "name": "Kingston Fury Beast 32GB",
+        "brand": "Kingston",
+        "category": "Оперативная память",
+        "price": 10990,
+        "stock": 15,
+        "description": "Комплект оперативной памяти для современного ПК.",
+        "specs": ["32 ГБ", "DDR5", "6000 МГц"]
+    },
+    {
+        "id": 8,
+        "name": "Corsair Vengeance LPX 16GB",
+        "brand": "Corsair",
+        "category": "Оперативная память",
+        "price": 4990,
+        "stock": 18,
+        "description": "Комплект памяти для повседневных задач и игр.",
+        "specs": ["16 ГБ", "DDR4", "3200 МГц"]
+    },
+    {
+        "id": 9,
+        "name": "Samsung 990 PRO 1TB",
+        "brand": "Samsung",
+        "category": "Накопители",
+        "price": 11990,
+        "stock": 11,
+        "description": "Высокоскоростной твердотельный накопитель.",
+        "specs": ["1 ТБ", "M.2", "PCIe 4.0"]
+    },
+    {
+        "id": 10,
+        "name": "Kingston NV2 1TB",
+        "brand": "Kingston",
+        "category": "Накопители",
+        "price": 5990,
+        "stock": 20,
+        "description": "SSD для операционной системы и хранения файлов.",
+        "specs": ["1 ТБ", "M.2", "PCIe 4.0"]
+    },
+    {
+        "id": 11,
+        "name": "DeepCool PK750D",
+        "brand": "DeepCool",
+        "category": "Блоки питания",
+        "price": 7990,
+        "stock": 10,
+        "description": "Блок питания для игровых компьютеров.",
+        "specs": ["750 Вт", "80 PLUS Bronze", "ATX"]
+    },
+    {
+        "id": 12,
+        "name": "DeepCool AK400",
+        "brand": "DeepCool",
+        "category": "Охлаждение",
+        "price": 3490,
+        "stock": 0,
+        "description": "Башенный кулер для охлаждения процессора.",
+        "specs": ["120 мм", "4 тепловые трубки", "PWM"]
+    }
+]
