@@ -1,4 +1,5 @@
 #include "orders.h"
+#include "order_logic.h"
 #include "auth.h"
 
 #include <windows.h>
@@ -177,118 +178,20 @@ void setupOrderRoutes(
                 {"error", "Request too large"}
             });
         }
+auto data = json::parse(
+    request.body,
+    nullptr,
+    false
+);
+        auto prepared = prepareOrder(products, data);
 
-        auto data = json::parse(
-            request.body,
-            nullptr,
-            false
-        );
+if (prepared.status != 200) {
+    return respond(prepared.status, prepared.error);
+}
 
-        if (!data.is_object() ||
-            !data.contains("items") ||
-            !data["items"].is_array() ||
-            data["items"].empty() ||
-            data["items"].size() > 100) {
-
-            return respond(400, {
-                {"error", "Invalid order"}
-            });
-        }
-
-        auto updatedProducts = products;
-
-        json orderItems = json::array();
-
-        std::set<std::int64_t> usedIds;
-
-        std::int64_t total = 0;
-
-        for (const auto& item : data["items"]) {
-            if (!item.is_object() ||
-                !item.contains("productId") ||
-                !item.contains("quantity") ||
-                !item["productId"].is_number_integer() ||
-                !item["quantity"].is_number_integer()) {
-
-                return respond(400, {
-                    {"error", "Invalid order item"}
-                });
-            }
-
-            auto productId =
-                item["productId"].get<std::int64_t>();
-
-            auto quantity =
-                item["quantity"].get<std::int64_t>();
-
-            if (productId <= 0 ||
-                quantity <= 0 ||
-                quantity > 1000) {
-
-                return respond(400, {
-                    {"error", "Invalid quantity"}
-                });
-            }
-
-            if (!usedIds.insert(productId).second) {
-                return respond(400, {
-                    {"error", "Duplicate product"}
-                });
-            }
-
-            bool found = false;
-
-            for (auto& product : updatedProducts) {
-                if (product.at("id") != productId) {
-                    continue;
-                }
-
-                found = true;
-
-                auto stock =
-                    product.at("stock").get<std::int64_t>();
-
-                if (quantity > stock) {
-                    return respond(409, {
-                        {"error", "Not enough stock"},
-                        {"productId", productId}
-                    });
-                }
-
-                auto price =
-                    product.at("price").get<std::int64_t>();
-
-                if (price < 0 || price > 1000000000) {
-                    return respond(500, {
-                        {"error", "Invalid product price"}
-                    });
-                }
-
-                auto subtotal = price * quantity;
-
-                total += subtotal;
-
-                orderItems.push_back({
-                    {"productId", productId},
-                    {"name", product.at("name")},
-                    {"price", price},
-                    {"quantity", quantity},
-                    {"subtotal", subtotal}
-                });
-
-                product["stock"] = stock - quantity;
-
-                break;
-            }
-
-            if (!found) {
-                return respond(404, {
-                    {"error", "Product not found"},
-                    {"productId", productId}
-                });
-            }
-        }
-
+auto& updatedProducts = prepared.products;
+auto& orderItems = prepared.items;
+auto total = prepared.total;
         json order = {
             {"id", orders.size() + 1},
             {"userId", userId},
